@@ -1,0 +1,1 @@
+This is an analysis of the different models available for Event Sourcing in AWS. In this document, we are going to analyze the different methods of implementing Event Sourcing in AWS to find the ones that might be the most suitable for book-a-desk. We want a solution that is easy to implement and that has low operating costs.
