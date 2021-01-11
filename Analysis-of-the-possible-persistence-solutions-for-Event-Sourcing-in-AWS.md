@@ -54,7 +54,7 @@ Dynamo DB is a managed NoSQL database. Being a NoSQL database, it means we can s
 Amazon Aurora is Amazon's SQL database solution. The reverse issues and strengths of NoSQL show up here. It would be quite good for cross-table queries, but we would have to store events in their own column as embedded data. This solution does not scale automatically, we would need to pay for a bigger instance if performance ever becomes an issue. With low-usage (especially during our development phase), this solution would cost more than DynamoDB, but the difference is measured in less than 1$ per month.
 
 ### Amazon S3
-[AmazonS3](https://aws.amazon.com/s3)
+[Amazon S3](https://aws.amazon.com/s3)
 
 Note: I mostly followed this [article](https://serverless.pub/s3-or-dynamodb/) when comparing DynamoDB and S3.
 
