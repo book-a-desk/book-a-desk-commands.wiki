@@ -97,6 +97,6 @@ To me it feels like a great solution if we're only looking at databases, but the
 
 # Conclusion
 
-I think the major decision we have to take is what kind of complexity we are willing to deal with to deploy our system. On 1 hand, we have the simplest deployment model of backend -> database and on the other, we have quite a complex model of backend -> SQS -> Lambda -> EventStoreDB through Kubernetes and other deployments.
+I think the major decision we have to take is what kind of complexity we are willing to deal with to deploy our system. On 1 end of the complexity scale, we have the simplest deployment model of backend -> database and on the other, we have quite a complex model of backend -> SQS -> Lambda -> EventStoreDB through Kubernetes and other deployments.
 
 My own personal opinion would be to use Backend -> SQS -> Lambda -> DynamoDB since it gives us a lot of flexiblity for the future development and reduces costs by using on-demand solutions. If we end up wanting a SQL database or if we want to try out EventStoreDB, it would make it quite easy to switch. Any further development would also be quite easy since we do not have heavy coupling in-between our components.
