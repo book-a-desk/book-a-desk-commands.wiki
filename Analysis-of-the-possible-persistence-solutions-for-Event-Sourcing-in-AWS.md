@@ -58,7 +58,7 @@ Amazon Aurora is Amazon's SQL database solution. The reverse issues and strength
 
 Note: I mostly followed this [article](https://serverless.pub/s3-or-dynamodb/) when comparing DynamoDB and S3.
 
-Amazon S3 is a solution to store documents and other unstructured data. It is better suited for processing individual items at a time and dealing with quite large items. It looks unsuited to reading a whole aggregate to build a representation.
+Amazon S3 is a solution to store documents and other unstructured data. It is better suited for processing individual items at a time and dealing with quite large items. It looks unsuited to reading a whole aggregate to build a read model.
 
 ### Overall choice
 
