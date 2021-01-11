@@ -31,7 +31,7 @@ Amazon MQ is a service that manages ActiveMQ and RabbitMq systems, hosting the m
 
 
 ### Amazon MSK
-[Amazon MSK] (https://aws.amazon.com/msk/)
+[Amazon MSK](https://aws.amazon.com/msk/)
 
 Amazon MSK is a managed Apache Kafka service, allowing us to deploy Kafka clusters and have Amazon manage them. The pricing is hourly plus any fees related to data storage or data transfer. Kafka seems to be better for processing streams of data. Using Amazon's suggested model, all we would need is a way to pass a message to an AWS Lambda, so it is probably overkill and too expensive for our needs.
 
@@ -61,3 +61,42 @@ Note: I mostly followed this [article](https://serverless.pub/s3-or-dynamodb/) w
 Amazon S3 is a solution to store documents and other unstructured data. It is better suited for processing individual items at a time and dealing with quite large items. It looks unsuited to reading a whole aggregate to build a representation.
 
 ### Overall choice
+
+I think DynamoDB seems to be the better overall choice. It's storing of unstructured data would allow us to neatly store events compared to a SQL database, where we would need to serialize specific events in the SQL table. For early development, it will reduce costs since it is cheaper at a low usage. I also do not see many necessary cross-table queries for our application. If necessary, we could also use a mix of data storage solutions for areas where event sourcing makes less sense.
+
+## Results of Amazon's suggestions
+If we decide to follow Amazon's suggestions when it comes to Event Sourcing we would use the following technologies:
+- Amazon SQS
+- Amazon Lambda
+- Amazon DynamoDB
+
+A request that comes in to our backend would then follow this path
+1. Request received by backend. Event forwarded to Amazon SQS
+2. Amazon Lambda processes the event in the SQS and sends the data to DynamoDB. Optionally, it could use a DynamoDB transaction to also modify an up-to-date model, or use another kind of storage (such as an in-memory storage solution) to update the models
+3. DynamoDB saves the data in a table
+4. Reading can be done backend -> DynamoDB, through a Lambda or through an in-memory cache.
+
+### Pros
+* If we follow this solution, it could make potential future developments easy to add since our backend and storage become decoupled.
+  Following this suggestion, here are some additions we could potentially make:
+  * We could use Amazon Elasticache or other in-memory storage solutions to maintain an up-to-date read model of the events.
+  * Adding another service that could react to new events being processed
+  * Changing or adding databases becomes quite easy in terms of infrastructure, we just need to change/add the Lambda that processes the event.
+* This solution becomes quite scalable since adding queues, spinning up new lambdas and scaling the database are all quite easy to do.
+
+### Cons
+* This solution is relatively complex and some part of me keeps thinking it might be overkill to start off. We are adding more potential points of failures with each component we add.
+* If we kept it simpler (ie, only using the backend and DynamoDB), we can continue development quicker since we have fewer technologies to learn. Of course, a simpler approach also means that switching to a more complex model is more complicated since the backend and database become coupled.
+
+# Other non-Amazon solutions
+
+## EventStoreDB
+EventStoreDB is an open-source database built from the ground up to deal with event storage. An advantage of this database is that writes are guaranteed since all data is known to be immutable. There are a few more nifty features (such as projections, which can find temporal correlations in events), but I'm not sure they are needed for our application. It supports many features to make the database quite reliable. 
+
+To me it feels like a great solution if we're only looking at databases, but the major drawback of using EventStoreDB is that we will have to manage EventStoreDB ourselves. It's possible to deploy it (and possibly multiple clusters) using tools available in AWS like Docker and Kubernetes, but it would add considerably to the learning curve of deploying and using the system.
+
+# Conclusion
+
+I think the major decision we have to take is what kind of complexity we are willing to deal with to deploy our system. On 1 hand, we have the simplest deployment model of backend -> database and on the other, we have quite a complex model of backend -> SQS -> Lambda -> EventStoreDB through Kubernetes and other deployments.
+
+My own personal opinion would be to use Backend -> SQS -> Lambda -> DynamoDB since it gives us a lot of flexiblity for the future development and reduces costs by using on-demand solutions. If we end up wanting a SQL database or if we want to try out EventStoreDB, it would make it quite easy to switch. Any further development would also be quite easy since we do not have heavy coupling in-between our components.
