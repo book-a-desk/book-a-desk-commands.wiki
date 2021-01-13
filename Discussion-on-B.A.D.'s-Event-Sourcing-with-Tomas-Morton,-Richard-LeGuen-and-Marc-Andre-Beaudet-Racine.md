@@ -51,5 +51,5 @@ By choosing DynamoDB (and then potentially Amazon Kinesis), we are tightly coupl
 ## AWS Lambda's testability
 Lambda's, even when they run on Docker, can have issues when running locally compared to running on AWS. This can make developing and testing the Lambda harder (especially in e-2-e tests)
 
-## Event Sourcing might be overkil
+## Event Sourcing might be overkill
 B.A.D. is such a small application. Using Event Sourcing might be quite overkill and eventually run into increased monetary and maintenance costs. However, since B.A.D. is first and foremost a way for us to learn, these costs can be excused
