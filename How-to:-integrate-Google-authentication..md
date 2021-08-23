@@ -7,6 +7,7 @@ Get the client ID and client secret associated to Broadsign OAuth 2.0 client cre
 ## On the front-end:
 
 [Google's documentation on the subject](https://developers.google.com/identity/gsi/web/guides/display-button)
+
 [Using the credentials in the UI](https://developers.google.com/identity/gsi/web/guides/handle-credential-responses-js-functions)
 
 ## On the backend:
